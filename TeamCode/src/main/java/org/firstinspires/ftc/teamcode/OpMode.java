@@ -23,7 +23,6 @@ import org.firstinspires.ftc.robotcore.external.stream.CameraStreamSource;
 public abstract class OpMode extends LinearOpMode {
 
     public DcMotorEx FL,BL,FR,BR, shooterMotor;
-    public Servo sizeChanger;
     protected IMU Imu;
     public FtcDashboard dashboard;
     public Limelight3A ll;
@@ -41,6 +40,8 @@ public abstract class OpMode extends LinearOpMode {
         BR.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         FR.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
+        shooterMotor = hardwareMap.get(DcMotorEx.class, "shooter");
+        shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         dashboard = FtcDashboard.getInstance();
         dashboard.startCameraStream(ll, 60);

@@ -12,9 +12,11 @@ import java.util.concurrent.TimeUnit;
 public class TeleOp extends OpMode{
     @Override
     protected void run() {
-        DriveTrain driveTrain = new DriveTrain(BR, BL, FR, FL, telemetry, pinpoint);
+        Shooter shooter = new Shooter(shooterMotor, telemetry);
         while (opModeIsActive()){
-            telemetry.addData("pos", sizeChanger.getPosition());
+            double shoterVel = shooter.getRawVelocity();
+            shooter.variableShoot(gamepad1.dpad_up, gamepad1.dpad_down, 0.005, shoterVel);
+            telemetry.addData("current vel", shoterVel);
             telemetry.update();
         }
     }
