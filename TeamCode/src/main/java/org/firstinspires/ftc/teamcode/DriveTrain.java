@@ -69,7 +69,7 @@ public class DriveTrain {
     PIDCoefficients coefficients = new PIDCoefficients(Kp,Ki,Kd);
     BasicPID controller = new BasicPID(coefficients);
     public void moveDistanceForward(double dis){
-        double output = controller.calculate(pinpoint.getPosX(DistanceUnit.CM)+dis, pinpoint.getPosX(DistanceUnit.CM));
+        double output = controller.calculate(dis, pinpoint.getPosX(DistanceUnit.CM));
         FL.setPower(output);
         BL.setPower(output);
 
